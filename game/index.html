@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Blend &amp; Brew — the word kitchen</title>
+<style>
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: #fff6e3;
+    color: #3b2a1a;
+    font-family: Georgia, 'Times New Roman', serif;
+  }
+  .wrap { max-width: 880px; margin: 0 auto; padding: 0 20px 28px; }
+  header.topbar {
+    display: flex; align-items: center; gap: 18px;
+    padding: 14px 0 10px;
+    border-bottom: 3px solid #d9481f;
+  }
+  header.topbar h1 { font-size: 30px; margin: 0; letter-spacing: 0.5px; }
+  header.topbar h1 span { color: #d9481f; }
+  .stat { margin-left: auto; text-align: right; font-size: 17px; line-height: 1.35; }
+  .stat b { font-size: 22px; }
+  .stat .lbl { color: #8a6f52; font-size: 13px; text-transform: uppercase; letter-spacing: 1px; }
+  button.howto-btn {
+    font: inherit; font-size: 16px; cursor: pointer;
+    background: #fff; color: #3b2a1a;
+    border: 2px solid #3b2a1a; border-radius: 999px; padding: 8px 16px;
+  }
+  .card {
+    background: #fffdf6; border: 2px solid #e8d9b8; border-radius: 14px;
+    padding: 18px 22px; margin-top: 16px;
+    box-shadow: 0 3px 0 #e8d9b8;
+  }
+  .order-line { display: flex; align-items: center; justify-content: center; gap: 14px; flex-wrap: wrap; }
+  .ingredient {
+    background: #ffe9c2; border: 2px solid #d9481f; border-radius: 12px;
+    font-size: 40px; font-weight: bold; padding: 8px 22px; letter-spacing: 1px;
+  }
+  .plus { font-size: 40px; color: #d9481f; font-weight: bold; }
+  .hint { text-align: center; font-size: 19px; font-style: italic; color: #6b4a2f; margin: 12px 0 0; }
+  .tiles { display: flex; justify-content: center; gap: 6px; margin: 16px 0 6px; }
+  .tiles.small { margin: 6px 0; }
+  .tile {
+    width: 56px; height: 62px; line-height: 62px; text-align: center;
+    font-size: 34px; font-weight: bold;
+    background: #fff; border: 2px solid #c9b892; border-radius: 10px;
+  }
+  .tiles.small .tile { width: 38px; height: 42px; line-height: 42px; font-size: 23px; border-radius: 7px; }
+  .tile.green { background: #2e9e4f; border-color: #1e6e35; color: #fff; }
+  .tile.amber { background: #e8a100; border-color: #a86f00; color: #fff; }
+  .tile.grey { background: #b9b3a8; border-color: #8f887c; color: #fff; }
+  .message { min-height: 30px; text-align: center; font-size: 19px; margin: 6px 0 2px; }
+  .message.good { color: #1e6e35; font-weight: bold; }
+  .message.bad { color: #b3261e; }
+  .message.info { color: #6b4a2f; font-style: italic; }
+  .history-label { text-align: center; color: #8a6f52; font-size: 14px; text-transform: uppercase; letter-spacing: 1px; margin-top: 10px; }
+  #keyboard { margin-top: 14px; }
+  .keyrow { display: flex; justify-content: center; gap: 6px; margin-bottom: 6px; }
+  .key {
+    font: inherit; font-size: 19px; font-weight: bold; cursor: pointer;
+    min-width: 46px; height: 52px; padding: 0 10px;
+    background: #fff; color: #3b2a1a;
+    border: 2px solid #c9b892; border-radius: 8px;
+  }
+  .key.wide { min-width: 110px; background: #d9481f; border-color: #a52f12; color: #fff; }
+  .key:active { background: #ffe9c2; }
+  /* Title + end screens */
+  .hero { text-align: center; padding: 34px 10px 10px; }
+  .hero h2 { font-size: 52px; margin: 0 0 8px; }
+  .hero h2 span { color: #d9481f; }
+  .hero p { font-size: 21px; margin: 8px 0; }
+  .hero .tagline { font-size: 24px; font-style: italic; color: #6b4a2f; }
+  .bigbtn {
+    font: inherit; font-size: 24px; font-weight: bold; cursor: pointer;
+    background: #d9481f; color: #fff; border: none; border-radius: 999px;
+    padding: 14px 44px; margin-top: 18px;
+  }
+  .bigbtn:active { background: #a52f12; }
+  .rules { text-align: left; max-width: 560px; margin: 18px auto 0; font-size: 18px; line-height: 1.5; }
+  .rules li { margin-bottom: 6px; }
+  .endstats { display: flex; justify-content: center; gap: 34px; margin: 18px 0 6px; flex-wrap: wrap; }
+  .endstat { text-align: center; }
+  .endstat b { display: block; font-size: 44px; }
+  .endstat span { color: #8a6f52; font-size: 14px; text-transform: uppercase; letter-spacing: 1px; }
+  .rank { text-align: center; font-size: 30px; font-weight: bold; color: #d9481f; margin: 10px 0 0; }
+  /* How-to panel */
+  #howto {
+    position: fixed; inset: 0; background: rgba(59, 42, 26, 0.55);
+    display: flex; align-items: center; justify-content: center; z-index: 10;
+  }
+  #howto .panel {
+    background: #fffdf6; border-radius: 16px; max-width: 620px; width: 92%;
+    padding: 24px 28px; font-size: 18px; line-height: 1.55;
+    box-shadow: 0 12px 40px rgba(0, 0, 0, 0.35);
+  }
+  #howto h2 { margin: 0 0 10px; font-size: 28px; }
+  #howto .demo { display: flex; align-items: center; gap: 10px; margin: 12px 0; font-size: 19px; }
+  #howto .demo .ingredient { font-size: 26px; padding: 4px 14px; }
+  #howto .swatch { display: inline-block; width: 22px; height: 22px; border-radius: 5px; vertical-align: -4px; margin-right: 6px; }
+  #howto .swatch.green { background: #2e9e4f; }
+  #howto .swatch.amber { background: #e8a100; }
+  #howto .swatch.grey { background: #b9b3a8; }
+  [hidden] { display: none !important; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="topbar">
+    <h1>Blend <span>&amp;</span> Brew</h1>
+    <div class="stat"><span class="lbl">Order</span><br><b id="order-now">1/10</b></div>
+    <div class="stat"><span class="lbl">Score</span><br><b id="score-now">0</b></div>
+    <div class="stat"><span class="lbl">Streak</span><br><b id="streak-now">—</b></div>
+    <button class="howto-btn" id="howto-open" type="button">How to play</button>
+  </header>
+
+  <section id="screen-title">
+    <div class="hero">
+      <h2>Blend <span>&amp;</span> Brew</h2>
+      <p class="tagline">Two words in. One blend out.</p>
+      <p>You run a word kitchen. Every order brings two ingredients —<br>
+      fuse them into the one blend word they make.</p>
+      <button class="bigbtn" id="title-play" type="button">Start cooking ▶</button>
+      <ol class="rules">
+        <li><b>10 orders</b> per shift, <b>3 tries</b> each.</li>
+        <li><b>Green</b> = right letter, right place. <b>Amber</b> = in the blend, wrong place. <b>Grey</b> = not in it.</li>
+        <li>Serve a dish: <b>100 points</b>, minus 20 per extra try, plus a streak bonus.</li>
+        <li>Burn 3 tries and the customer walks out.</li>
+      </ol>
+    </div>
+  </section>
+
+  <section id="screen-play" hidden>
+    <div class="card">
+      <div class="order-line">
+        <span class="ingredient" id="ing-a">smoke</span>
+        <span class="plus">+</span>
+        <span class="ingredient" id="ing-b">fog</span>
+        <span class="plus">=</span>
+        <span class="ingredient">?</span>
+      </div>
+      <p class="hint" id="dish-hint">Dish: dirty city air</p>
+    </div>
+    <div id="tiles"></div>
+    <p class="message" id="message">Type the blend, then press Enter.</p>
+    <p class="history-label">Your tries</p>
+    <div id="history"></div>
+    <div id="keyboard"></div>
+  </section>
+
+  <section id="screen-end" hidden>
+    <div class="hero">
+      <h2>Shift over!</h2>
+      <p class="tagline">The kitchen closes. Here is your night.</p>
+      <div class="endstats">
+        <div class="endstat"><b id="end-served">0 / 10</b><span>Dishes served</span></div>
+        <div class="endstat"><b id="end-burned">0</b><span>Burned</span></div>
+        <div class="endstat"><b id="end-score">0</b><span>Score</span></div>
+      </div>
+      <p class="rank">🏅 <span id="end-rank">Kitchen Hand</span></p>
+      <button class="bigbtn" id="play-again" type="button">Cook again ▶</button>
+    </div>
+  </section>
+</div>
+
+<div id="howto" hidden>
+  <div class="panel">
+    <h2>How to play</h2>
+    <p>Every order gives you <b>two ingredient words</b>. Fuse them into the
+    <b>one blend word</b> they make — the portmanteau. Type it with your
+    keyboard or the on-screen keys, then press <b>Enter</b>.</p>
+    <p class="demo"><span class="ingredient">smoke</span> + <span class="ingredient">fog</span> = <b>SMOG</b></p>
+    <p>After each try the letters tell you what happened:</p>
+    <p><span class="swatch green"></span><b>Green</b> — right letter, right place.<br>
+    <span class="swatch amber"></span><b>Amber</b> — in the blend, wrong place.<br>
+    <span class="swatch grey"></span><b>Grey</b> — not in the blend at all.</p>
+    <p>10 orders, 3 tries each. Serve a dish for 100 points (minus 20 per
+    extra try, plus a streak bonus). Burn all 3 tries and the dish is lost.</p>
+    <button class="bigbtn" id="howto-close" type="button">Got it — back to the kitchen</button>
+  </div>
+</div>
+
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>
